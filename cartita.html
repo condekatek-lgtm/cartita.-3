@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti 💌</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Comic Sans MS',cursive}
+  body{background:#ffd6e7;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .container{text-align:center;position:relative;width:100%;max-width:340px}
+  h1{color:#ff5c8a;font-size:20px;margin-bottom:20px}
+  .envelope{width:320px;height:210px;background:#ff8fab;border-radius:12px;position:relative;cursor:pointer;box-shadow:0 15px 30px rgba(0,0,0,.15);margin:0 auto;transition:.5s}
+  .envelope:before{content:"";position:absolute;top:0;left:0;border-left:160px solid transparent;border-right:160px solid transparent;border-top:110px solid #ffb3c6;border-radius:12px 12px 0 0;transition:.5s;transform-origin:top;z-index:3}
+  .envelope.open:before{transform:rotateX(180deg);z-index:1}
+  .envelope.open{opacity:0;pointer-events:none;transform:scale(.8)}
+  .seal{position:absolute;top:82px;left:50%;transform:translateX(-50%);width:62px;height:62px;background:radial-gradient(circle at 35% 30%, #ff6b81, #d90429);border-radius:50%;z-index:5;display:flex;align-items:center;justify-content:center;font-size:28px;color:white;box-shadow:0 4px 10px rgba(0,0,0,.25), inset 0 -3px 6px rgba(0,0,0,.2);border:2px solid #ff8fa3}
+  .seal:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px dashed rgba(255,255,255,.6)}
+  .letter{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(.5);width:305px;background:white;border-radius:16px;padding:22px 18px;opacity:0;pointer-events:none;transition:.5s;z-index:10;text-align:center;box-shadow:0 15px 30px rgba(0,0,0,.2)}
+  .letter.show{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+  .cat{font-size:50px}
+  .letter h2{font-size:18px;color:#333;margin:6px 0}
+  .letter h3{font-size:14px;color:#888;font-weight:normal;margin-bottom:8px}
+  .letter p{font-size:14px;color:#555;line-height:1.6}
+  .letter p b{color:#ff5c8a}
+  .btns{margin-top:14px;display:flex;gap:10px;justify-content:center}
+  button{border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer}
+  #yes{background:#ff5c8a;color:white}
+  #no{background:#eee;color:#555}
+  .yay{display:none;margin-top:12px;color:#ff5c8a;font-size:15px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>💌 Tienes un mensajito...</h1>
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="seal">💗</div>
+  </div>
+  <div class="letter" id="letter">
+    <div class="cat">🐱💗</div>
+    <h2>Para ti, mi Oliv 👀💗</h2>
+    <h3>¿Puedo decirte algo rapidito?</h3>
+    <p>Solo quería que tengas un buen día, porque te lo mereces todo bonito.</p>
+    <div class="btns">
+      <button id="yes" onclick="sayYes()">Dime jeje </button>
+      <button id="no" onmouseover="runAway()">Naa no quiero saber</button>
+    </div>
+    <div class="yay" id="yay">
+      Es que eres <b>el mejor del mundo</b>,<br>
+      el chico más lindo de mi mundo<br><br>
+      Que te vaya bonito en todo, en todo lo que hagas.<br>
+      <b>Te quiero mucho</b> y que Dios te bendiga en todo lo que hagas y todo lo que deseas conseguir✨🙏<br><br>
+      <small style="color:#888">Bueno...tengo algo para ti 🌷<br>te lo daré cuando nos veamos - Kate</small>
+    </div>
+  </div>
+  <p style="margin-top:20px;color:#a03d5e;font-size:13px">Toca el sello para abrirlo 👆</p>
+</div>
+<script>
+  function openLetter(){document.getElementById('envelope').classList.add('open');document.getElementById('letter').classList.add('show')}
+  function runAway(){const n=document.getElementById('no');n.style.transform=`translate(${Math.random()*60-30}px, ${Math.random()*30-15}px)`}
+  function sayYes(){
+    document.getElementById('yay').style.display='block';
+    for(let i=0;i<12;i++){const s=document.createElement('span');s.textContent='';s.style.position='absolute';s.style.left=Math.random()*200+'px';s.style.top='80px';document.getElementById('letter').appendChild(s);setTimeout(()=>s.remove(),2000)}
+  }
+</script>
+</body>
+</html>
